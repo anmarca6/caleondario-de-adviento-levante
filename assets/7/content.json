@@ -1,0 +1,10 @@
+﻿{
+    "title": "¡Día 7! 🎄🍪",
+    "text": "Hoy toca receta de galletas de jengibre granotas + lámina a color.<br>Haz clic en la imagen para descargar la receta y la lámina.<br><br><a href='assets/7/receta de las galletitas.pdf' download style='display: inline-block; padding: 12px 24px; background: var(--color-oro, #DAA520); color: #1a1a2e; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 1rem;'>📄 Descargar Receta PDF</a>",
+    "image": "Galletitas Granotas.png",
+    "video": "",
+    "link": {
+        "url": "assets/7/Galletitas Granotas.png",
+        "text": "Descargar lámina a color aquí"
+    }
+}

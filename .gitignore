@@ -1,0 +1,19 @@
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Development files
+NOTAS_DESARROLLO.md
+GUIA_RESET.md
+DEMO.html

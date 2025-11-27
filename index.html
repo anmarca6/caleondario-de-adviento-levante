@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calendario de Adviento Digital del Levante UD - Cuenta atrás navideña granota">
+    <meta name="theme-color" content="#0a1628">
+    <title>Calendario de Adviento - Levante UD 🐸🎄</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Countdown Screen -->
+    <div id="countdown-screen" class="countdown-screen">
+        <div class="countdown-container">
+            <div class="countdown-logo">
+                <div class="logo-frog">🐸</div>
+                <h1 class="countdown-title">CaLEOndario de Adviento Granota</h1>
+                <p class="countdown-subtitle">¡La magia granota está por llegar!</p>
+            </div>
+            
+            <div class="countdown-message">
+                <p>El calendario se abrirá el</p>
+                <h2 class="countdown-date">1 de Diciembre de 2025</h2>
+            </div>
+            
+            <div class="countdown-timer" id="countdown-timer">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+            
+            <div class="countdown-decoration">
+                <span class="decoration-emoji">🎄</span>
+                <span class="decoration-emoji">💙</span>
+                <span class="decoration-emoji">❤️</span>
+                <span class="decoration-emoji">⚽</span>
+                <span class="decoration-emoji">✨</span>
+            </div>
+            
+            <!-- Formulario de Contacto -->
+            <div class="countdown-contact">
+                <h3 class="contact-title">Contacto</h3>
+                <form id="contact-form" class="contact-form">
+                    <!-- Campos del formulario -->
+                    <input type="text" id="contact-name" class="contact-input" placeholder="Tu nombre" required>
+                    <input type="email" id="contact-email" class="contact-input" placeholder="Tu email" required>
+                    <textarea id="contact-message" class="contact-textarea" placeholder="Tu mensaje" rows="4" required></textarea>
+                    <button type="submit" class="contact-submit" id="contact-submit-btn">
+                        <span class="submit-icon">📨</span>
+                        <span class="submit-text">Enviar</span>
+                    </button>
+                </form>
+                <div id="form-success" class="form-message success-message" style="display: none;">
+                    ✅ ¡Mensaje enviado con éxito!
+                </div>
+                <div id="form-error" class="form-message error-message" style="display: none;">
+                    ❌ Error al enviar. Inténtalo de nuevo.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Calendar Content -->
+    <div id="calendar-content" style="display: none;">
+        <!-- Confeti Container -->
+        <div id="confetti-container" aria-hidden="true"></div>
+
+        <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">
+                🐸 CaLEOndario de Adviento Granota 🎄
+            </h1>
+            <p class="header-subtitle">
+                Descubre una sorpresa cada día hasta Navidad
+            </p>
+        </div>
+    </header>
+
+    <!-- Progress Section -->
+    <section class="progress-section" aria-label="Progreso del calendario">
+        <div class="container">
+            <div class="progress-info">
+                <div class="progress-stats">
+                    <span class="progress-label">Progreso:</span>
+                    <span class="progress-count" id="progress-count">0/24</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar" role="progressbar" 
+                         aria-valuenow="0" aria-valuemin="0" aria-valuemax="24">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Badges -->
+            <div class="badges" id="badges-container">
+                <div class="badge" data-badge="7" title="7 días completados">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-label">Semana 1</span>
+                </div>
+                <div class="badge" data-badge="14" title="14 días completados">
+                    <span class="badge-icon">⭐</span>
+                    <span class="badge-label">Semana 2</span>
+                </div>
+                <div class="badge" data-badge="21" title="21 días completados">
+                    <span class="badge-icon">🎁</span>
+                    <span class="badge-label">Semana 3</span>
+                </div>
+                <div class="badge" data-badge="24" title="¡Navidad completada!">
+                    <span class="badge-icon">🎄</span>
+                    <span class="badge-label">Completo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Grid -->
+    <main class="calendar-section">
+        <div class="container">
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Las puertas se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Door Content -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Día 1</h2>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-share" id="btn-share">
+                    📱 Compartir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>💙 Sempre amb el nostre poble ❤️</p>
+            <p class="footer-small">Levante UD - Temporada 2025/26</p>
+        </div>
+    </footer>
+    </div>
+    <!-- End Calendar Content -->
+
+    <script src="script.js"></script>
+</body>
+</html>
+
